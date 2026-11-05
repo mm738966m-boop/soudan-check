@@ -420,7 +420,7 @@ $('toConfirm').onclick=()=>{mfRows().forEach(x=>x.classList.toggle('ng',!mfVal(x
  $('text').value=['【ヒアリングシート くわしい版】'+new Date().toLocaleDateString('ja-JP')].concat(rows.concat(det,tail).map(r=>r[0]+'：'+r[1])).join('\n');
  show('vConfirm')};
 $('back').onclick=()=>show('vForm');
-$('send').onclick=async()=>{const b=$('send');b.disabled=true;b.textContent='送信中…';
+$('send').onclick=async()=>{const b=$('send');b.disabled=true;b.textContent='送信中…（30秒ほどかかります）';
  try{if(!API)throw new Error('no api');const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});const j=await r.json();if(!j.ok)throw new Error(j.error||'error');$('no').textContent=j.no;$('fallback').style.display='none';try{localStorage.removeItem(DRAFT)}catch(e){}}
  catch(e){$('doneMsg').innerHTML='ありがとうございました。<br>あと1つだけ、下の手順をお願いします。';$('fallback').style.display=''}
  b.disabled=false;b.textContent='送信する';$('bar').style.width='100%';show('vDone')};
