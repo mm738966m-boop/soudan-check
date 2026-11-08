@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ヒアリングシート（ご家族用）｜fulfull</title>
+<meta name="description" content="ご家族用のかんたんなヒアリングシートです。1分ほどで入力できます。">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ヒアリングシート（ご家族用）｜fulfull">
+<meta property="og:description" content="ご家族用のかんたんなヒアリングシートです。1分ほどで入力できます。">
+<meta property="og:image" content="https://mm738966m-boop.github.io/soudan-check/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0E7C86;--deep:#0A5A62;--ink:#1C3236;--ink2:#4A6468;--soft:#EEF6F7;--line:#D5E4E6;--gold:#A87A1F;--goldfill:#D9A441;--goldbg:#FBF4E3;--bg:#F6FAFA;--card:#fff;--green:#06C755;--err:#C2452F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--teal:#4FB8C1;--deep:#7FD3DA;--ink:#E6F1F2;--ink2:#B5C9CC;--soft:#12272A;--line:#27454A;--gold:#E2B85A;--goldfill:#D9A441;--goldbg:#2C2410;--bg:#0C1A1C;--card:#122426;--err:#FF8A73}}
+:root[data-theme="dark"]{--teal:#4FB8C1;--deep:#7FD3DA;--ink:#E6F1F2;--ink2:#B5C9CC;--soft:#12272A;--line:#27454A;--gold:#E2B85A;--goldfill:#D9A441;--goldbg:#2C2410;--bg:#0C1A1C;--card:#122426;--err:#FF8A73}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;font-size:18px;font-weight:500;line-height:1.7;overflow-x:hidden}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top .in{max-width:620px;margin:0 auto;padding:10px 16px 8px;display:flex;align-items:center;gap:12px}
+.top h1{margin:0;font-size:18px;font-weight:900;color:var(--deep);white-space:nowrap}
+.top .bar{flex:1;height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.top .bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}
+.top .cnt{font-size:15px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.wrap{max-width:620px;margin:0 auto;padding:16px 16px 60px}
+.intro{font-size:16px;color:var(--ink2);margin:4px 2px 14px}
+.intro b{color:var(--ink)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px 16px;margin:0 0 14px}
+.sec h2{font-size:17px;font-weight:900;color:var(--deep);margin:10px 0 2px;padding-left:10px;border-left:4px solid var(--teal);line-height:1.4}
+.f{padding:12px 0 2px}
+.f+.f{border-top:1px dashed var(--line)}
+.f>label,.f>.lb{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;margin-bottom:6px}
+.req{font-size:13.5px;font-weight:900;color:#fff;background:var(--teal);border-radius:5px;padding:0 6px;line-height:1.6}
+.opt{font-size:13.5px;font-weight:700;color:var(--ink2);border:1px solid var(--line);border-radius:5px;padding:0 6px;line-height:1.5}
+.hint{font-size:15px;color:var(--ink2);margin:-2px 0 6px}
+.msg{display:none;font-size:15px;font-weight:700;color:var(--err);margin-top:4px}
+.f.bad .msg{display:block}
+.f.bad input,.f.bad select,.f.bad textarea,.f.bad .seg{border-color:var(--err)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{font:inherit;font-size:18px;font-weight:700;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);-webkit-appearance:none;appearance:none}
+input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.5;font-weight:500}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--teal) 50%),linear-gradient(135deg,var(--teal) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:30px}
+textarea{font-weight:500;min-height:84px;line-height:1.6;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--soft)}
+.ymd{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px}
+.zip{display:grid;grid-template-columns:1fr auto;gap:8px}
+.zip button{font:inherit;font-size:15px;font-weight:700;border-radius:10px;border:1.5px solid var(--teal);background:var(--soft);color:var(--deep);padding:0 12px;cursor:pointer;white-space:nowrap}
+.unit{display:flex;align-items:center;gap:8px}
+.unit input{max-width:160px;text-align:right}
+.unit span{font-weight:700;color:var(--ink2)}
+.incsum{display:flex;align-items:baseline;gap:10px;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--soft);font-size:16px;font-weight:700;color:var(--ink2)}
+.incsum b{font-size:20px;font-weight:900;color:var(--deep)}
+.incsum[hidden]{display:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px;border:1.5px solid transparent;border-radius:12px}
+.seg button{font:inherit;font-size:16px;font-weight:700;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1.4}
+.seg button.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.fam button{padding:6px 12px}
+.famacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.addfam{font:inherit;font-size:16px;font-weight:700;padding:7px 16px;border-radius:999px;border:1.5px dashed var(--teal);background:var(--soft);color:var(--deep);cursor:pointer;line-height:1.4}
+.addfam[aria-expanded="true"]{border-style:solid;background:var(--teal);color:#fff}
+.addfam.wide{width:100%;border-radius:10px;padding:10px 14px;margin-top:8px}
+.fampick{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .2s ease,opacity .2s ease}
+.fampick>div{overflow:hidden}
+.fampick.open{grid-template-rows:1fr;opacity:1}
+.fampick.open>div{margin-top:8px;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft)}
+.pickhd{font-size:15px;font-weight:700;color:var(--ink2);margin:0 0 6px}
+.sec h2 .opt{margin-left:8px;vertical-align:2px}
+.mf{position:relative;margin-top:10px;padding:10px 12px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft)}
+.mf .hd{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:var(--deep);margin-bottom:6px}
+.mf .x{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink2);cursor:pointer;padding:4px}
+.mf .seg button{padding:5px 12px;font-size:15px}
+.mf .row{margin-top:8px}
+.mf .row>span{display:block;font-size:15px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+.mf.ng{border-color:var(--err)}
+@media (prefers-reduced-motion:reduce){.fampick{transition:none}}
+.frow{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;margin-top:8px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft)}
+.frow .rel{font-weight:900;color:var(--deep);min-width:3em}
+.frow input.relin{width:5.5em;padding:6px 8px;font-size:16px}
+.frow input.age{width:5em;padding:6px 8px;text-align:right}
+.frow .u{font-weight:700;color:var(--ink2)}
+.frow .x{white-space:nowrap;font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--ink2);cursor:pointer;padding:6px 4px}
+.frow.ng{border-color:var(--err)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.quick button{font:inherit;font-size:15px;font-weight:700;padding:3px 12px;border-radius:999px;border:1px dashed var(--teal);background:transparent;color:var(--deep);cursor:pointer}
+.agree ul{margin:8px 0 4px;padding-left:1.2em;font-size:16px}
+.agree li{margin:2px 0}
+.more{font:inherit;width:100%;display:flex;justify-content:space-between;align-items:center;margin:8px 0 2px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--teal);font-size:16px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.more span{transition:transform .2s}
+.more[aria-expanded="true"] span{transform:rotate(180deg)}
+.detail[hidden]{display:none}
+.detail{font-size:15px;line-height:1.75;background:var(--soft);border-radius:10px;padding:10px 12px;margin-top:8px}
+.detail h4{font-size:15px;margin:10px 0 2px;color:var(--deep)}
+.detail h4:first-child{margin-top:0}
+.detail p,.detail ul{margin:0}
+.detail ul{padding-left:1.2em;font-size:15px}
+.detail a{color:var(--teal);word-break:break-all}
+.check{display:flex;gap:10px;align-items:center;margin-top:10px;padding:12px;border-radius:12px;background:var(--goldbg);border:1.5px solid var(--goldfill);cursor:pointer;font-weight:900}
+.check input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--teal)}
+.f.bad .check{border-color:var(--err)}
+.btn{font:inherit;font-size:18px;font-weight:900;padding:13px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--deep);cursor:pointer;width:100%}
+.btn.main{background:var(--green);border-color:var(--green);color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+.row2{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:14px}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px}
+.sum .line{display:grid;grid-template-columns:7.5em 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.sum .line:last-child{border-bottom:0}
+.sum .line span{color:var(--ink2);font-weight:700}
+.sum .line b{word-break:break-word;white-space:pre-wrap}
+.ok{background:var(--goldbg);border:1.5px solid var(--goldfill);border-radius:12px;padding:12px 14px;font-size:16px;margin-top:10px}
+.done{text-align:center;padding:20px 0 6px}
+.done img{width:110px;height:auto}
+.done h2{margin:4px 0;font-size:24px;color:var(--deep)}
+.view{display:none}.view.on{display:block}
+a.lk{color:var(--teal);font-weight:700}
+@media (max-width:480px){.sum .line{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><h1>ヒアリングシート（ご家族用）</h1><div class="bar"><i id="bar"></i></div><span class="cnt" id="cnt">0 / 7</span></div></div>
+<main class="wrap">
+
+<div class="view on" id="vForm">
+<p class="intro"><b>fulfull株式会社</b><br>ご家族で一緒にご相談いただいている方の、ご家族用のかんたんなシートです（1分ほど）。<br>ご住所や連絡先は、ご家族と同じなら入れなくて大丈夫です。</p>
+
+<div class="sec"><h2>ご家族について</h2>
+<div class="f" data-need="rep"><label for="rep">先にご相談いただいているご家族のお名前<span class="req">必須</span></label><div class="hint">ご主人など、すでにシートを入れていただいた方のお名前です</div><input id="rep" type="text" placeholder="山田 太郎" enterkeyhint="next"><div class="msg">お名前を入れてください</div></div>
+<div class="f" data-need="rel"><div class="lb">その方から見て、あなたは<span class="req">必須</span></div><div class="seg" data-k="rel"><button type="button">妻</button><button type="button">夫</button><button type="button">その他</button></div><div class="msg">選んでください</div></div>
+</div>
+
+<div class="sec"><h2>あなたについて</h2>
+<div class="f" data-need="name"><label for="name">お名前<span class="req">必須</span></label><input id="name" type="text" autocomplete="name" placeholder="山田 花子" enterkeyhint="next"><div class="msg">お名前を入れてください</div></div>
+<div class="f" data-need="kana"><label for="kana">フリガナ<span class="req">必須</span></label><input id="kana" type="text" placeholder="ヤマダ ハナコ" enterkeyhint="next"><div class="msg">フリガナを入れてください</div></div>
+<div class="f" data-need="birth"><div class="lb">生年月日<span class="req">必須</span></div><div class="ymd"><select id="by" aria-label="年"></select><select id="bm" aria-label="月"></select><select id="bd" aria-label="日"></select></div><div class="msg">生年月日を選んでください</div></div>
+<div class="f" data-need="sex"><div class="lb">性別<span class="req">必須</span></div><div class="seg" data-k="sex"><button type="button">男性</button><button type="button">女性</button></div><div class="msg">選んでください</div></div>
+<div class="f" data-need="job"><div class="lb">お仕事<span class="req">必須</span></div><div class="seg" data-k="job"><button type="button">正社員</button><button type="button">公務員</button><button type="button">自営業</button><button type="button">パート</button><button type="button">専業主婦・主夫</button><button type="button">その他</button></div><div class="msg">選んでください</div></div>
+<div class="f" id="fInc" hidden><label for="income">あなたの年収<span class="opt">任意</span></label><div class="hint">税込み・おおよそでOKです</div><div class="unit"><input id="income" type="number" inputmode="numeric" min="0" placeholder="150" enterkeyhint="next"><span>万円</span></div></div>
+</div>
+
+<div class="sec"><h2>ご住所・ご連絡先</h2>
+<div class="f"><label class="check" style="background:var(--soft);border-color:var(--line)"><input type="checkbox" id="same" checked>ご住所は、上のご家族と同じです</label></div>
+<div id="addrBox" hidden>
+<div class="f" data-need="zip"><label for="zip">郵便番号<span class="req">必須</span></label><div class="hint">7けたで住所が自動で入ります</div><div class="zip"><input id="zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="2270034" maxlength="8" enterkeyhint="next"><button type="button" id="zipbtn">住所を入れる</button></div><div class="msg">郵便番号を確かめてください</div></div>
+<div class="f" data-need="addr"><label for="addr">ご住所<span class="req">必須</span></label><input id="addr" type="text" autocomplete="street-address" placeholder="番地・建物名まで" enterkeyhint="next"><div class="msg">ご住所を入れてください</div></div>
+</div>
+<div class="f"><label for="email">メールアドレス<span class="opt">任意</span></label><div class="hint">ご家族あてと同じでよければ空欄で大丈夫です</div><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="hanako@example.com" enterkeyhint="next"></div>
+<div class="f"><label for="tel">携帯電話の番号<span class="opt">任意</span></label><input id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="09012345678" enterkeyhint="next"></div>
+</div>
+
+<div class="sec"><h2>そのほか<span class="opt">任意</span></h2>
+<div class="f"><div class="lb">あなた名義のNISA</div><div class="seg" data-k="nisa"><button type="button">している</button><button type="button">していない</button><button type="button">わからない</button></div></div>
+<div class="f"><label for="hoken">お勤め先・共済などの保険</label><div class="hint">証券をお預かりしている分のほかにあれば</div><textarea id="hoken" placeholder="勤め先の団体保険、県民共済 など"></textarea></div>
+<div class="f"><label for="ask">ご質問・ご要望</label><textarea id="ask"></textarea></div>
+</div>
+
+<div class="sec agree"><h2>個人情報の取り扱い</h2>
+<ul>
+<li>ご家族のシミュレーションの作成・ご提案・ご連絡のためだけに使います。</li>
+<li>計算にはAIを使います（学習には使われない設定）。資料は担当者が確かめてからお渡しします。</li>
+<li>同意なく、ほかの会社へ渡しません。</li>
+</ul>
+<button type="button" class="more" id="moreBtn" aria-expanded="false" aria-controls="detailBox">くわしい内容を見る<span>▼</span></button>
+<div class="detail" id="detailBox" hidden>
+<h4>運営しているのは</h4>
+<p>fulfull株式会社（保険代理店）<br>神奈川県横浜市青葉区大場町174-121　代表 森川 満章</p>
+<h4>お預かりした情報を使う目的</h4>
+<ul><li>ご家族のライフプランとお金のシミュレーションの作成</li><li>保険や資産づくりのご提案</li><li>上の2つのためのご連絡</li></ul>
+<p>お預かりしているあなたの保険証券の内容も、同じ目的で使います。</p>
+<h4>見るのは誰か</h4>
+<p>代表森川と、当社の保険スタッフ（募集人）だけです。</p>
+<h4>使っているAIについて（法律で決まっているお知らせ）</h4>
+<p>シミュレーションの計算と、保険証券の写真の読み取りには、アメリカの会社のAI「Claude」を使っています。<br>海外のサービスを使うときは、次のことをお知らせするよう法律（個人情報保護法第28条）で決まっています。</p>
+<ul>
+<li>会社：Anthropic, PBC</li>
+<li>国：アメリカ合衆国</li>
+<li>アメリカの個人情報のルール：国全体をまとめて定める個人情報保護の法律はなく、分野ごと・州ごとの法律で守られています。くわしくは個人情報保護委員会のページをご覧ください。<br><a href="https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/" target="_blank" rel="noopener">個人情報保護委員会「外国制度（アメリカ合衆国）」</a></li>
+<li>守るための設定：入力内容をAIの学習に使わない設定にしています。この設定では、やり取りの内容は原則30日で削除されます（安全上の確認が必要な場合を除く）。<br><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic社のプライバシーポリシー</a></li>
+</ul>
+<h4>保管のしかた</h4>
+<p>入力内容は、Googleのスプレッドシートなど、アクセスできる人を限ったクラウドに保管します。</p>
+<h4>ほかの会社への提供</h4>
+<p>法令にもとづく場合を除き、ご本人の同意なく第三者へ提供しません。保険のお申し込みの際は、保険会社へお伝えします（そのとき保険会社の書類で改めて確認します）。</p>
+<h4>健康状態のこと</h4>
+<p>このシートでは、持病や健康診断の結果はお聞きしません。必要なときは、ご相談の場で直接おうかがいします。</p>
+<h4>入力は任意です</h4>
+<p>入力するかどうかは自由です。ただ、項目が足りないとシミュレーションが作れない場合があります。</p>
+<h4>お問い合わせ・開示などのご希望</h4>
+<p>fulfull0605@gmail.com<br><a href="https://fulfull.jp/privacy-policy-hoken/" target="_blank" rel="noopener">プライバシーポリシー（全文）</a></p>
+</div>
+<div class="f" data-need="agree" style="border:0;padding-top:4px"><label class="check"><input type="checkbox" id="agree">内容を確認し、同意します</label><div class="msg">同意のチェックをお願いします</div></div>
+</div>
+<input type="text" id="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<button class="btn main" type="button" id="toConfirm">入力内容を確認する</button>
+</div>
+
+<div class="view" id="vConfirm">
+<p class="intro">この内容で送ります。</p>
+<div class="sum" id="sum"></div>
+<div class="row2"><button class="btn" type="button" id="back">直す</button><button class="btn main" type="button" id="send">送信する</button></div>
+</div>
+
+<div class="view" id="vDone">
+<div class="done"><img src="../mascot_base.webp" alt=""><h2>送信しました</h2><p id="doneMsg">ありがとうございました。<br>受付番号：<b id="no"></b></p></div>
+<div id="fallback" style="display:none">
+<div class="ok">通信がうまくいかなかったため、文章で送っていただく形に切り替えました。<br>下のボタンでコピーしてLINEを開き、貼り付けて送信を押してください。</div>
+<button class="btn main" type="button" id="copy" style="margin-top:12px">文章をコピーする</button>
+<div class="ok" id="copied" style="display:none">コピーしました。<br>LINEを開いて貼り付け、送信を押すと届きます。</div>
+<textarea id="text" readonly style="margin-top:10px;min-height:120px;font-size:15px"></textarea>
+</div>
+<p>ご家族のシミュレーションに使わせていただきます。<br>入力内容を直したいときは、LINEでひとことお送りください。</p>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const API='https://script.google.com/macros/s/AKfycbwtVloQBceYBH37aTFnfgXM7sqHPm7I09AE5IP3D9ZYgj__pyNIZ1L3owawgnezwJrAbg/exec';
+const VER='2026-11-08ご家族用';
+const sel={};
+const z2h=s=>s.replace(/[０-９＠．－]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
+(()=>{const y=new Date().getFullYear();let h='<option value="">年</option>';for(let i=y;i>=y-90;i--){const w=i>=2019?'令和'+(i-2018):i>=1989?'平成'+(i-1988):'昭和'+(i-1925);h+=`<option value="${i}">${i}（${w.replace(/(令和|平成)1$/,'$1元')}）</option>`}$('by').innerHTML=h;let m='<option value="">月</option>';for(let i=1;i<=12;i++)m+=`<option value="${i}">${i}月</option>`;$('bm').innerHTML=m;const fd=()=>{const yy=+$('by').value||2000,mm=+$('bm').value||1,cur=$('bd').value,n=new Date(yy,mm,0).getDate();let d='<option value="">日</option>';for(let i=1;i<=n;i++)d+=`<option value="${i}"${String(i)===cur?' selected':''}>${i}日</option>`;$('bd').innerHTML=d};fd();$('by').addEventListener('change',fd);$('bm').addEventListener('change',fd)})();
+document.querySelectorAll('.seg').forEach(t=>t.querySelectorAll('button').forEach(b=>b.onclick=()=>{t.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel[t.dataset.k]=b.textContent;t.closest('.f').classList.remove('bad');prog()}));
+function lookup(){const z=z2h($('zip').value).replace(/\D/g,'');if(z.length!==7){$('zip').closest('.f').classList.add('bad');return}$('zip').value=z;$('zip').closest('.f').classList.remove('bad');const cb='zc'+Date.now();const s=document.createElement('script');window[cb]=r=>{delete window[cb];s.remove();if(r&&r.results&&r.results[0]){const a=r.results[0],v=a.address1+a.address2+a.address3;if(!$('addr').value.startsWith(v))$('addr').value=v;$('addr').focus();$('addr').setSelectionRange(9999,9999);prog()}else{$('zipbtn').textContent='見つかりません'}};s.src='https://zipcloud.ibsnet.co.jp/api/search?zipcode='+z+'&callback='+cb;s.onerror=()=>{$('zipbtn').textContent='手で入れてください'};document.body.appendChild(s)}
+$('zipbtn').onclick=lookup;$('zip').addEventListener('input',()=>{$('zipbtn').textContent='住所を入れる';if(z2h($('zip').value).replace(/\D/g,'').length===7&&!$('addr').value)lookup()});
+$('same').addEventListener('change',()=>{$('addrBox').hidden=$('same').checked;prog()});
+const V={rep:()=>$('rep').value.trim(),rel:()=>sel.rel,name:()=>$('name').value.trim(),kana:()=>$('kana').value.trim(),birth:()=>$('by').value&&$('bm').value&&$('bd').value,sex:()=>sel.sex,job:()=>sel.job,
+zip:()=>$('same').checked||z2h($('zip').value).replace(/\D/g,'').length===7,addr:()=>$('same').checked||$('addr').value.trim().length>=4,agree:()=>$('agree').checked};
+const KEYS=['rep','rel','name','kana','birth','sex','job'];
+function prog(){const w=!!sel.job&&sel.job!=='専業主婦・主夫';$('fInc').hidden=!w;if(!w)$('income').value='';const n=KEYS.filter(k=>V[k]()).length;$('cnt').textContent=n+' / '+KEYS.length;$('bar').style.width=(n/KEYS.length*100)+'%'}
+document.querySelectorAll('input,select,textarea').forEach(el=>{const h=()=>{const f=el.closest('.f');if(f&&f.dataset.need&&V[f.dataset.need]())f.classList.remove('bad');prog()};el.addEventListener('input',h);el.addEventListener('change',h)});
+const order=[...document.querySelectorAll('#vForm input[type=text]:not(#website),#vForm input[type=email],#vForm input[type=tel],#vForm input[type=number]')];
+order.forEach((el,i)=>el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(el.id==='zip')lookup();const nx=order.slice(i+1).find(x=>x.offsetParent!==null);if(nx)nx.focus();else el.blur()}}));
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));window.scrollTo({top:0,behavior:'smooth'})}
+let data={};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('toConfirm').onclick=()=>{let first=null;document.querySelectorAll('#vForm .f[data-need]').forEach(f=>{if(f.offsetParent===null)return;const ok=!!V[f.dataset.need]();f.classList.toggle('bad',!ok);if(!ok&&!first)first=f});if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return}
+ const birth=$('by').value+'/'+$('bm').value+'/'+$('bd').value,same=$('same').checked;
+ data={form:'kazoku',ver:VER,agree:true,agreedAt:new Date().toISOString(),website:$('website').value,rep:$('rep').value.trim(),rel:sel.rel,name:$('name').value.trim(),kana:$('kana').value.trim(),birth,sex:sel.sex,job:sel.job,income:$('income').value,same,zip:same?'':z2h($('zip').value).replace(/\D/g,''),addr:same?'':$('addr').value.trim(),email:z2h($('email').value.trim()),tel:z2h($('tel').value).replace(/\D/g,''),nisa:sel.nisa||'',hoken:$('hoken').value.trim(),ask:$('ask').value.trim()};
+ const rows=[['ご家族',data.rep+'さん（あなたは'+data.rel+'）'],['お名前',data.name+'（'+data.kana+'）'],['生年月日',birth],['性別',data.sex],['お仕事',data.job+(data.income!==''?'・年収'+data.income+'万円':'')],['ご住所',same?'ご家族と同じ':'〒'+data.zip+' '+data.addr],['メール',data.email||'—'],['携帯電話',data.tel||'—'],['NISA',data.nisa||'—'],['ほかの保険',data.hoken||'—'],['ご質問・ご要望',data.ask||'—']];
+ $('sum').innerHTML=rows.map(r=>`<div class="line"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('');
+ $('text').value=['【ヒアリングシート・ご家族用】'+new Date().toLocaleDateString('ja-JP')].concat(rows.map(r=>r[0]+'：'+r[1]),['同意：内容を確認し、同意します']).join('\n');
+ show('vConfirm')};
+$('back').onclick=()=>show('vForm');
+$('send').onclick=async()=>{const b=$('send');b.disabled=true;b.textContent='送信中…（30秒ほどかかります）';
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});const j=await r.json();if(!j.ok)throw new Error(j.error||'error');$('no').textContent=j.no;$('fallback').style.display='none'}
+ catch(e){$('doneMsg').innerHTML='ありがとうございました。<br>あと1つだけ、下の手順をお願いします。';$('fallback').style.display=''}
+ b.disabled=false;b.textContent='送信する';$('bar').style.width='100%';show('vDone')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('text').value)}catch(e){$('text').select();document.execCommand('copy')}$('copied').style.display=''};
+$('moreBtn').addEventListener('click',()=>{const b=$('moreBtn'),open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));$('detailBox').hidden=!open;b.firstChild.textContent=open?'くわしい内容を閉じる':'くわしい内容を見る'});
+prog();
+</script>
+</body>
+</html>
