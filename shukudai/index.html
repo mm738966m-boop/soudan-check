@@ -24,7 +24,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic
 .steps{flex:1;display:flex;gap:6px;justify-content:flex-end}
 .steps a{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900;text-decoration:none;color:var(--ink2);background:var(--soft);border:1.5px solid var(--line)}
 .steps a.done{background:var(--teal);border-color:var(--teal);color:#fff}
-.steps a.later{background:var(--goldbg);border-color:var(--goldfill);color:var(--gold)}
 .wrap{max-width:620px;margin:0 auto;padding:16px 16px 120px}
 .hello{display:flex;gap:12px;align-items:flex-end;margin:4px 0 14px}
 .hello img{width:64px;height:auto;flex:none}
@@ -33,7 +32,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic
 .bubble:after{content:"";position:absolute;left:-9px;bottom:16px;width:14px;height:14px;background:var(--card);border-left:1.5px solid var(--line);border-bottom:1.5px solid var(--line);transform:rotate(45deg)}
 .sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 16px 16px;margin:0 0 16px;scroll-margin-top:64px}
 .sec.isdone{border-color:var(--teal)}
-.sec.islater{border-color:var(--goldfill)}
 .sh{display:flex;align-items:center;gap:10px;margin:8px 0 2px}
 .num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-weight:900;font-size:17px}
 .sh h2{margin:0;font-size:19px;font-weight:900;color:var(--deep);line-height:1.35}
@@ -105,8 +103,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 
 .stepper button{font:inherit;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--teal);background:var(--card);color:var(--deep);font-size:22px;font-weight:900;cursor:pointer;line-height:1}
 .stepper input{width:100px;text-align:center}
 .foot{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
-.later{font:inherit;font-size:15px;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer}
-.later.on{background:var(--goldbg);border-color:var(--goldfill);color:var(--gold)}
 .agree{font-size:15px;color:var(--ink2)}
 .agree ul{margin:6px 0;padding-left:1.2em}
 .more{font:inherit;width:100%;display:flex;justify-content:space-between;align-items:center;margin:6px 0 2px;padding:9px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--teal);font-size:15.5px;font-weight:700;cursor:pointer}
@@ -143,7 +139,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 
 <main class="wrap">
 
 <div class="view on" id="vForm">
-<div class="hello"><img src="../mascot_base.webp" alt=""><div class="bubble"><b>ぜんぶ、ざっくりでOKです。</b><br>わからない所は<br>「Zoomで一緒に」でOK。<br>できた所までで送れます。</div></div>
+<div class="hello"><img src="../mascot_base.webp" alt=""><div class="bubble"><b>ぜんぶ、ざっくりでOKです。</b><br>数字は下のボタンを<br>押すだけでも入ります。</div></div>
 <p class="saved" id="saved">入れた内容はこのスマホに自動で残ります。途中で閉じても大丈夫です。</p>
 
 <div class="sec"><div class="f" data-need="name" style="padding-top:8px"><label for="name">お名前<span class="req">必須</span></label><input id="name" type="text" autocomplete="name" placeholder="山田 太郎" enterkeyhint="next"><div class="msg">お名前を入れてください</div></div></div>
@@ -161,7 +157,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 
 <div class="mrow" data-m="hoken"><div class="nm">保険料<small>家族全員の分</small></div><div class="in"><input type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"><span class="u">万円</span></div><div class="chips" data-v="1,2,3,4,5"></div></div>
 <div class="mrow" data-m="etc"><div class="nm">その他<small>教育費・車・おこづかい など</small></div><div class="in"><input type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"><span class="u">万円</span></div><div class="chips" data-v="0,3,5,8,10"></div></div>
 <div class="box" id="bal" hidden></div>
-<div class="foot"><button type="button" class="later" data-later="1">Zoomで一緒に</button></div>
 </section>
 
 <!-- ② -->
@@ -170,7 +165,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 
 <p class="lead">使っている口座の残高を足した金額を、ざっくりで。口座ごとに分けなくてOKです。</p>
 <div class="mrow" data-m="save"><div class="nm">預金・貯金の合計</div><div class="in"><input type="number" inputmode="decimal" min="0" step="1" placeholder="0"><span class="u">万円</span></div><div class="chips" data-v="50,100,200,300,500,1000"></div></div>
 <div class="mrow" data-m="inv"><div class="nm">NISA・株・投資信託など<small>あれば。なければ0</small></div><div class="in"><input type="number" inputmode="decimal" min="0" step="1" placeholder="0"><span class="u">万円</span></div><div class="chips" data-v="0,50,100,300,500"></div></div>
-<div class="foot"><button type="button" class="later" data-later="2">Zoomで一緒に</button></div>
 </section>
 
 <!-- ③ -->
@@ -178,7 +172,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 
 <div class="sh"><span class="num">3</span><h2>保険証券</h2><span class="badge" hidden></span></div>
 <p class="lead">やりやすい方法をひとつ選んでください。<b>写真でなくても大丈夫です。</b></p>
 <div class="pick" id="hkPick">
-<button type="button" data-h="photo"><span class="ic">📷</span><span><b>写真をここから送る</b><small>紙の証券でも、アプリのスクショでもOK</small></span></button>
+<button type="button" data-h="photo"><span class="ic">📷</span><span><b>写真をここから送る</b><small>紙でもアプリのスクショでもOK</small></span></button>
 <button type="button" data-h="line"><span class="ic">💬</span><span><b>いつも通りLINEで送る</b><small>トークに写真を送るだけでOK</small></span></button>
 <button type="button" data-h="memo"><span class="ic">✏️</span><span><b>会社名と毎月の金額だけ書く</b><small>写真なしでOK。細かい所はZoomで</small></span></button>
 <button type="button" data-h="zoom"><span class="ic">🖥</span><span><b>次回のZoomで画面に見せる</b><small>証券を手元に置いておくだけでOK</small></span></button>
@@ -202,7 +196,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 
 <button type="button" class="addrow" id="addIns">＋ もう1本</button>
 </div>
 <div class="panel" id="pZoom" hidden><p style="margin:0;font-size:16px">わかりました。次回のZoomで、証券を画面に映しながら一緒に見ましょう。</p></div>
-<div class="foot"><button type="button" class="later" data-later="3">Zoomで一緒に</button></div>
 </section>
 
 <!-- ④ -->
@@ -214,7 +207,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 
 <div class="chips" style="margin-top:8px" id="rChips" data-v="20,25,30,35"></div></div>
 <div class="f"><div class="lb">何歳から</div><div class="seg" id="rFrom"><button type="button" data-y="60">60歳から（30年）</button><button type="button" data-y="65">65歳から（25年）</button><button type="button" data-y="70">70歳から（20年）</button></div></div>
 <div class="box" id="rRes" hidden></div>
-<div class="foot"><button type="button" class="later" data-later="4">Zoomで一緒に</button></div>
 </section>
 
 <div class="sec"><div class="f"><label for="ask">ひとこと・聞きたいこと<span class="opt">任意</span></label><textarea id="ask" placeholder="次回のZoomで聞きたいこと、気になっていることなど"></textarea></div>
@@ -242,12 +234,12 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 
 </div>
 </main>
 
-<div class="dock" id="dock"><div class="in"><div class="st"><b id="nDone">0</b> / 4 おわり</div><button type="button" class="btn main" id="toConf">できた所までで送る</button></div></div>
+<div class="dock" id="dock"><div class="in"><div class="st"><b id="nDone">0</b> / 4 できた</div><button type="button" class="btn main" id="toConf">送る（確認へ）</button></div></div>
 
 <script>
 const PREVIEW=true; // 確認用：送信はまだつないでいない
 const $=id=>document.getElementById(id), KEY='ff_shukudai_v1';
-const st={later:{},hk:'',rFrom:60,rTouched:false,files:[],ins:[]};
+const st={hk:'',rFrom:60,rTouched:false,files:[],ins:[]};
 const num=v=>{v=String(v||'').replace(/[，,]/g,'').replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0));return v===''||isNaN(+v)?null:+v};
 const man=n=>{n=Math.round(n*10)/10;return n>=10000?(Math.floor(n/10000)+'億'+(n%10000?Math.round(n%10000).toLocaleString()+'万':'')):n.toLocaleString()+'万'};
 const mrow=k=>document.querySelector('.mrow[data-m="'+k+'"]');
@@ -292,23 +284,21 @@ $('rPlus').onclick=()=>{$('rMon').value=(num($('rMon').value)||0)+1;st.rTouched=
 $('rFrom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.rFrom=+b.dataset.y;upd()});
 
 // あとで
-document.querySelectorAll('[data-later]').forEach(b=>b.onclick=()=>{const s=b.dataset.later;st.later[s]=!st.later[s];upd()});
 $('moreBtn').onclick=()=>{const o=$('detailBox').hidden;$('detailBox').hidden=!o;$('moreBtn').setAttribute('aria-expanded',o)};
 $('name').addEventListener('input',upd);$('ask').addEventListener('input',upd);
 $('steps').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('s'+a.dataset.s).scrollIntoView({behavior:'smooth'})});
 
 function calc(){
   const inc=['in1','in2'].map(mval),out=['rent','life','hoken','etc'].map(mval);
-  const known=a=>a.filter(v=>typeof v==='number');
-  return {inc,out,incSum:known(inc).reduce((a,b)=>a+b,0),outSum:known(out).reduce((a,b)=>a+b,0),incN:known(inc).length,outN:known(out).length,unk:[...inc,...out].includes('unk')};
+  const known=a=>a.filter(v=>typeof v==='number'),ans=a=>a.filter(v=>v!==null).length;
+  return {inc,out,incSum:known(inc).reduce((a,b)=>a+b,0),outSum:known(out).reduce((a,b)=>a+b,0),incN:known(inc).length,outN:known(out).length,incA:ans(inc),outA:ans(out),unk:[...inc,...out].includes('unk')};
 }
 function status(){
   const c=calc(),s={};
-  s[1]=c.incN>0&&c.outN>=2?'d':'';
-  s[2]=typeof mval('save')==='number'?'d':'';
+  s[1]=c.incA>0&&c.outA>=2?'d':'';
+  s[2]=mval('save')!==null?'d':'';
   s[3]=(st.hk==='photo'&&st.files.length)||st.hk==='line'||st.hk==='zoom'||st.hk==='none'||(st.hk==='memo'&&st.ins.some(r=>r.c.trim()))?'d':'';
-  s[4]=st.later[4]&&!st.rTouched?'l':num($('rMon').value)!==null?'d':'';
-  for(const k in s)if(!s[k]&&st.later[k])s[k]='l';
+  s[4]=num($('rMon').value)!==null?'d':'';
   return s;
 }
 function upd(){
@@ -328,21 +318,20 @@ function upd(){
   // 進み具合
   const s=status();let n=0;
   for(let i=1;i<=4;i++){const sec=$('s'+i),bd=sec.querySelector('.badge'),a=document.querySelector('#steps a[data-s="'+i+'"]');
-    sec.classList.toggle('isdone',s[i]==='d');sec.classList.toggle('islater',s[i]==='l');a.className=s[i]==='d'?'done':s[i]==='l'?'later':'';
-    bd.hidden=!s[i];bd.className='badge '+(s[i]||'');bd.textContent=s[i]==='d'?'できた':'Zoomで一緒に';
-    sec.querySelector('.later').classList.toggle('on',!!st.later[i]&&s[i]!=='d');
+    sec.classList.toggle('isdone',s[i]==='d');a.className=s[i]==='d'?'done':'';
+    bd.hidden=!s[i];bd.className='badge d';bd.textContent='できた';
     if(s[i])n++}
-  $('nDone').textContent=n;$('toConf').textContent=n===4?'送る（確認へ）':'できた所までで送る';
+  $('nDone').textContent=n;$('toConf').textContent=n===4?'送る（確認へ）':'あと'+(4-n)+'つ';
   save();
 }
 
 // 下書きの保存（この端末だけ）
-function save(){try{const o={name:$('name').value,ask:$('ask').value,m:{},unk:{},in2:!mrow('in2').hidden,later:st.later,hk:st.hk,ins:st.ins,rMon:$('rMon').value,rFrom:st.rFrom,rTouched:st.rTouched};
+function save(){try{const o={name:$('name').value,ask:$('ask').value,m:{},unk:{},in2:!mrow('in2').hidden,hk:st.hk,ins:st.ins,rMon:$('rMon').value,rFrom:st.rFrom,rTouched:st.rTouched};
   document.querySelectorAll('.mrow').forEach(r=>{o.m[r.dataset.m]=r.querySelector('input').value;o.unk[r.dataset.m]=r.classList.contains('unk')});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
-function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)return;const any=o.name||o.ask||o.hk||Object.values(o.m||{}).some(v=>v)||Object.values(o.later||{}).some(v=>v);if(!any)return;$('name').value=o.name||'';$('ask').value=o.ask||'';
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)return;const any=o.name||o.ask||o.hk||Object.values(o.m||{}).some(v=>v);if(!any)return;$('name').value=o.name||'';$('ask').value=o.ask||'';
   document.querySelectorAll('.mrow').forEach(r=>{r.querySelector('input').value=(o.m||{})[r.dataset.m]||'';r.classList.toggle('unk',!!(o.unk||{})[r.dataset.m]);marks(r)});
   if(o.in2){mrow('in2').hidden=false;$('addIn2').hidden=true}
-  Object.assign(st,{later:o.later||{},hk:o.hk||'',ins:o.ins||[],rFrom:o.rFrom||60,rTouched:!!o.rTouched});$('rMon').value=o.rMon||'';drawIns();showHk();
+  Object.assign(st,{hk:o.hk||'',ins:o.ins||[],rFrom:o.rFrom||60,rTouched:!!o.rTouched});$('rMon').value=o.rMon||'';drawIns();showHk();
   $('saved').textContent='前回の続きから表示しています（このスマホに残っていた分）。証券の写真は選び直してください。'}catch(e){}}
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -352,15 +341,15 @@ function payload(){const c=calc(),s=status(),rm=num($('rMon').value);
   return {form:'shukudai',name:$('name').value.trim(),
     income:{self:c.inc[0],spouse:c.inc[1]},spend:{rent:c.out[0],life:c.out[1],hoken:c.out[2],etc:c.out[3]},monthlyLeft:c.incN&&c.outN?Math.round((c.incSum-c.outSum)*10)/10:null,
     savings:mval('save'),invest:mval('inv'),hoken:st.hk,hokenList:st.ins.filter(r=>r.c.trim()||r.m),files:st.files.filter(f=>!f.bad).map(f=>({name:f.name,type:f.type,data:f.data})),
-    retire:rm===null?null:{monthly:rm,from:st.rFrom,years:90-st.rFrom,total:rm*12*(90-st.rFrom)},later:[1,2,3,4].filter(i=>s[i]==='l'),ask:$('ask').value.trim(),hkTxt}}
-function lines(p){const L=[];const lat=i=>p.later.includes(i)?'次回のZoomで一緒に':'—';
+    retire:rm===null?null:{monthly:rm,from:st.rFrom,years:90-st.rFrom,total:rm*12*(90-st.rFrom)},todo:[1,2,3,4].filter(i=>!s[i]),ask:$('ask').value.trim(),hkTxt}}
+function lines(p){const L=[];const lat=()=>'（まだ）';
   L.push(['お名前',p.name]);
   L.push(['① 毎月のお金',(p.income.self===null&&p.spend.rent===null)?lat(1):'手取り '+ym(p.income.self)+(p.income.spouse!==null?'／配偶者 '+ym(p.income.spouse):'')+'\n家賃・ローン '+ym(p.spend.rent)+'／生活費 '+ym(p.spend.life)+'\n保険料 '+ym(p.spend.hoken)+'／その他 '+ym(p.spend.etc)+(p.monthlyLeft!==null?'\n→ 毎月 '+(p.monthlyLeft>=0?'＋':'−')+Math.abs(p.monthlyLeft)+'万円':'')]);
   L.push(['② 貯金',p.savings===null?lat(2):'預金 '+ym(p.savings)+'／投資 '+ym(p.invest)]);
   L.push(['③ 保険証券',p.hoken?p.hkTxt+(p.hokenList.length?'\n'+p.hokenList.map(r=>r.c+' '+r.k+' '+(r.m?Number(r.m).toLocaleString()+'円':'')).join('\n'):''):lat(3)]);
-  L.push(['④ 老後',p.retire?p.retire.monthly+'万円×12か月×'+p.retire.years+'年＝約'+man(p.retire.total)+'円'+(p.later.includes(4)?'\n（次回のZoomで一緒に）':''):lat(4)]);
+  L.push(['④ 老後',p.retire?p.retire.monthly+'万円×12か月×'+p.retire.years+'年＝約'+man(p.retire.total)+'円':lat(4)]);
   if(p.ask)L.push(['ひとこと',p.ask]);return L}
-$('toConf').onclick=()=>{const f=document.querySelector('[data-need="name"]');if(!$('name').value.trim()){f.classList.add('bad');$('name').focus();f.scrollIntoView({behavior:'smooth',block:'center'});return}f.classList.remove('bad');
+$('toConf').onclick=()=>{const s0=status(),nx=[1,2,3,4].find(i=>!s0[i]);if(nx){$('s'+nx).scrollIntoView({behavior:'smooth'});return}const f=document.querySelector('[data-need="name"]');if(!$('name').value.trim()){f.classList.add('bad');$('name').focus();f.scrollIntoView({behavior:'smooth',block:'center'});return}f.classList.remove('bad');
   $('sumBox').innerHTML=lines(payload()).map(l=>'<div class="line"><span>'+l[0]+'</span><b>'+esc(l[1])+'</b></div>').join('');
   $('vForm').classList.remove('on');$('vConf').classList.add('on');$('dock').hidden=true;scrollTo(0,0)};
 $('back').onclick=()=>{$('vConf').classList.remove('on');$('vForm').classList.add('on');$('dock').hidden=false};
@@ -368,7 +357,7 @@ $('send').onclick=async()=>{const p=payload();
   if(PREVIEW){finish(p,'（確認用のページなので、まだ送信はされていません）');return}
 };
 function finish(p,note){$('vConf').classList.remove('on');$('vDone').classList.add('on');scrollTo(0,0);
-  const L=[];if(p.later.length)L.push('「次回のZoomで一緒に」にした宿題：'+p.later.map(i=>'①②③④'[i-1]).join('・'));if(p.hoken==='line')L.push('証券の写真は、いつものLINEのトークに送ってください。');if(p.hoken==='zoom')L.push('次回のZoomのとき、証券を手元に用意しておいてください。');if(note)L.push(note);
+  const L=[];if(p.hoken==='line')L.push('証券の写真は、いつものLINEのトークに送ってください。');if(p.hoken==='zoom')L.push('次回のZoomのとき、証券を手元に用意しておいてください。');if(note)L.push(note);
   if(L.length){$('doneLater').hidden=false;$('doneLater').innerHTML=L.map(esc).join('<br>')}
   try{localStorage.removeItem(KEY)}catch(e){}}
 
