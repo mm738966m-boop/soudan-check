@@ -140,31 +140,31 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 
 
 <div class="view on" id="vForm">
 <div class="hello"><img src="../mascot_base.webp" alt=""><div class="bubble"><b>ぜんぶ、ざっくりでOKです。</b><br>数字は下のボタンを<br>押すだけでも入ります。</div></div>
-<p class="saved" id="saved">入れた内容はこのスマホに自動で残ります。途中で閉じても大丈夫です。</p>
+<p class="saved" id="saved">入れた内容は、このスマホに自動で残ります。<br>途中で閉じても大丈夫です。</p>
 
 <div class="sec"><div class="f" data-need="name" style="padding-top:8px"><label for="name">お名前<span class="req">必須</span></label><input id="name" type="text" autocomplete="name" placeholder="山田 太郎" enterkeyhint="next"><div class="msg">お名前を入れてください</div></div></div>
 
 <!-- ① -->
 <section class="sec" id="s1" data-s="1">
 <div class="sh"><span class="num">1</span><h2>毎月のお金</h2><span class="badge" hidden></span></div>
-<p class="lead">1か月の「入ってくるお金」と「出ていくお金」。千円単位はいりません。下の数字を押すだけでも入ります。</p>
-<div class="mrow" data-m="in1"><div class="nm">入ってくるお金<small>お給料の手取り（月）</small></div><div class="in"><input type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"><span class="u">万円</span></div><div class="chips" data-v="20,25,30,35,40,50"></div></div>
+<p class="lead">1か月のお金の出入りです。<br>だいたいの金額でOKです。<br>下の数字を押すだけでも入ります。</p>
+<div class="mrow" data-m="in1"><div class="nm">入ってくるお金<small>給料・年金の手取り（月）</small><small>ボーナスは入れなくてOK</small></div><div class="in"><input type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"><span class="u">万円</span></div><div class="chips" data-v="20,25,30,35,40,50"></div></div>
 <div class="mrow" data-m="in2" hidden><div class="nm">配偶者の方の手取り（月）</div><div class="in"><input type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"><span class="u">万円</span></div><div class="chips" data-v="0,5,10,15,20,25"></div></div>
 <button type="button" class="addrow" id="addIn2">＋ 配偶者の方の分も入れる</button>
 <div style="height:8px"></div>
 <div class="mrow" data-m="rent"><div class="nm">家賃・住宅ローン</div><div class="in"><input type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"><span class="u">万円</span></div><div class="chips" data-v="0,6,8,10,12,15"></div></div>
-<div class="mrow" data-m="life"><div class="nm">生活費<small>食費・光熱費・通信・日用品など</small></div><div class="in"><input type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"><span class="u">万円</span></div><div class="chips" data-v="10,15,20,25,30"></div></div>
+<div class="mrow" data-m="life"><div class="nm">生活費<small>食費・光熱費・通信など</small></div><div class="in"><input type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"><span class="u">万円</span></div><div class="chips" data-v="10,15,20,25,30"></div></div>
 <div class="mrow" data-m="hoken"><div class="nm">保険料<small>家族全員の分</small></div><div class="in"><input type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"><span class="u">万円</span></div><div class="chips" data-v="1,2,3,4,5"></div></div>
-<div class="mrow" data-m="etc"><div class="nm">その他<small>教育費・車・おこづかい など</small></div><div class="in"><input type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"><span class="u">万円</span></div><div class="chips" data-v="0,3,5,8,10"></div></div>
+<div class="mrow" data-m="etc"><div class="nm">その他<small>教育費・車・おこづかい</small></div><div class="in"><input type="number" inputmode="decimal" min="0" step="0.1" placeholder="0"><span class="u">万円</span></div><div class="chips" data-v="0,3,5,8,10"></div></div>
 <div class="box" id="bal" hidden></div>
 </section>
 
 <!-- ② -->
 <section class="sec" id="s2" data-s="2">
 <div class="sh"><span class="num">2</span><h2>いまある貯金</h2><span class="badge" hidden></span></div>
-<p class="lead">使っている口座の残高を足した金額を、ざっくりで。口座ごとに分けなくてOKです。</p>
+<p class="lead">口座の残高を足した金額です。<br>口座ごとに分けなくてOKです。</p>
 <div class="mrow" data-m="save"><div class="nm">預金・貯金の合計</div><div class="in"><input type="number" inputmode="decimal" min="0" step="1" placeholder="0"><span class="u">万円</span></div><div class="chips" data-v="50,100,200,300,500,1000"></div></div>
-<div class="mrow" data-m="inv"><div class="nm">NISA・株・投資信託など<small>あれば。なければ0</small></div><div class="in"><input type="number" inputmode="decimal" min="0" step="1" placeholder="0"><span class="u">万円</span></div><div class="chips" data-v="0,50,100,300,500"></div></div>
+<div class="mrow" data-m="inv"><div class="nm">NISA・株・投資信託<small>なければ0でOK</small></div><div class="in"><input type="number" inputmode="decimal" min="0" step="1" placeholder="0"><span class="u">万円</span></div><div class="chips" data-v="0,50,100,300,500"></div></div>
 </section>
 
 <!-- ③ -->
@@ -174,7 +174,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 
 <div class="pick" id="hkPick">
 <button type="button" data-h="photo"><span class="ic">📷</span><span><b>写真をここから送る</b><small>紙でもアプリのスクショでもOK</small></span></button>
 <button type="button" data-h="line"><span class="ic">💬</span><span><b>いつも通りLINEで送る</b><small>トークに写真を送るだけでOK</small></span></button>
-<button type="button" data-h="memo"><span class="ic">✏️</span><span><b>会社名と毎月の金額だけ書く</b><small>写真なしでOK。細かい所はZoomで</small></span></button>
+<button type="button" data-h="memo"><span class="ic">✏️</span><span><b>会社名と毎月の金額だけ書く</b><small>写真はなしでOK</small></span></button>
 <button type="button" data-h="zoom"><span class="ic">🖥</span><span><b>次回のZoomで画面に見せる</b><small>証券を手元に置いておくだけでOK</small></span></button>
 <button type="button" data-h="none"><span class="ic">－</span><span><b>保険には入っていない</b></span></button>
 </div>
@@ -186,19 +186,19 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 
 </div>
 <div class="panel" id="pLine" hidden><p style="margin:0;font-size:16px">いつものLINEのトークに、証券の写真を送ってください。<br>このページは、①②④を入れて送ればOKです。</p></div>
 <div class="panel" id="pMemo" hidden>
-<p class="hint" style="margin:0 0 4px">わかる所だけで大丈夫です。種類がわからなければ空欄でOK。</p>
+<p class="hint" style="margin:0 0 4px">わかる所だけで大丈夫です。<br>種類がわからなければ、空欄でOKです。</p>
 <div id="insRows"></div>
 <button type="button" class="addrow" id="addIns">＋ もう1本</button>
 </div>
-<div class="panel" id="pZoom" hidden><p style="margin:0;font-size:16px">わかりました。次回のZoomで、証券を画面に映しながら一緒に見ましょう。</p></div>
+<div class="panel" id="pZoom" hidden><p style="margin:0;font-size:16px">わかりました。<br>次回のZoomで、証券を画面に映しながら一緒に見ましょう。</p></div>
 </section>
 
 <!-- ④ -->
 <section class="sec" id="s4" data-s="4">
 <div class="sh"><span class="num">4</span><h2>老後のお金</h2><span class="badge" hidden></span></div>
-<p class="lead">計算はこちらでします。生活費と「何歳から」を選ぶだけ。90歳までで計算します。</p>
+<p class="lead">計算はこちらでします。<br>生活費と「何歳から」を選ぶだけです。<br>90歳まで生きると考えて計算します。</p>
 <div class="f"><div class="lb">老後の毎月の生活費</div><div class="hint" id="rHint">いまの暮らしを参考に、ざっくりで</div>
-<div class="stepper"><button type="button" id="rMinus" aria-label="1万円へらす">−</button><input id="rMon" type="number" inputmode="decimal" min="0" step="1" placeholder="25"><span class="u" style="font-weight:700;color:var(--ink2)">万円</span><button type="button" id="rPlus" aria-label="1万円ふやす">＋</button></div>
+<div class="stepper"><button type="button" id="rMinus" aria-label="1万円へらす">−</button><input id="rMon" type="number" inputmode="decimal" min="0" step="1"><span class="u" style="font-weight:700;color:var(--ink2)">万円</span><button type="button" id="rPlus" aria-label="1万円ふやす">＋</button></div>
 <div class="chips" style="margin-top:8px" id="rChips" data-v="20,25,30,35"></div></div>
 <div class="f"><div class="lb">何歳から</div><div class="seg" id="rFrom"><button type="button" data-y="60">60歳から（30年）</button><button type="button" data-y="65">65歳から（25年）</button><button type="button" data-y="70">70歳から（20年）</button></div></div>
 <div class="box" id="rRes" hidden></div>
@@ -209,9 +209,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 
 <button type="button" class="more" id="moreBtn" aria-expanded="false">くわしい内容を見る<span>▼</span></button>
 <div class="detail" id="detailBox" hidden>
 <h4>運営しているのは</h4><p>fulfull株式会社　代表 森川 満章</p>
-<h4>見るのは誰か</h4><p>代表森川と、当社の担当スタッフだけです。保険会社やほかの会社へ渡すことはありません。</p>
+<h4>見るのは誰か</h4><p>代表森川と、当社の担当スタッフだけです。<br>保険会社やほかの会社へ渡すことはありません。</p>
 <h4>使っているAIについて（法律で決まっているお知らせ）</h4>
-<p>証券の写真の読み取りとシミュレーションの計算には、アメリカの会社のAI「Claude」（Anthropic, PBC）を使っています。入力した内容がAIの学習に使われない設定にしています。アメリカには国全体の個人情報保護の法律はなく、分野ごと・州ごとの法律で守られています。くわしくは個人情報保護委員会のページをご覧ください。<br><a href="https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/" target="_blank" rel="noopener">個人情報保護委員会「外国制度（アメリカ合衆国）」</a></p>
+<p>証券の写真の読み取りとシミュレーションの計算には、アメリカの会社のAI「Claude」（Anthropic, PBC）を使っています。<br>入力した内容がAIの学習に使われない設定にしています。<br>アメリカには国全体の個人情報保護の法律はなく、分野ごと・州ごとの法律で守られています。<br>くわしくは個人情報保護委員会のページをご覧ください。<br><a href="https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/" target="_blank" rel="noopener">個人情報保護委員会「外国制度（アメリカ合衆国）」</a></p>
 <h4>お問い合わせ</h4><p>fulfull0605@gmail.com</p>
 </div></div></div>
 </div>
@@ -224,7 +224,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 
 </div>
 
 <div class="view" id="vDone">
-<div class="done"><img src="../mascot_base.webp" alt=""><h2>受け取りました</h2><p style="margin:6px 0 0">ありがとうございました。<br>次回のZoomで一緒に見ましょう。</p></div>
+<div class="done"><img src="../mascot_base.webp" alt=""><h2>受け取りました</h2><p style="margin:6px 0 0">ありがとうございました。<br>次回のZoomで一緒に見ましょう。<br>このページは閉じて大丈夫です。</p></div>
 <div class="ok" id="doneLater" hidden></div>
 </div>
 </main>
@@ -265,7 +265,7 @@ function shrink(f){return new Promise(res=>{if(!/^image\//.test(f.type)){const r
 function drawThumbs(){$('thumbs').innerHTML=st.files.map((f,i)=>'<div>'+(f.pdf?'PDF<br>'+esc(f.name):f.bad?'読めない<br>ファイル':'<img src="'+f.data+'" alt="">')+'<button type="button" data-i="'+i+'" aria-label="この写真を外す">×</button></div>').join('');
   $('upBtn').textContent=st.files.length?'📷 写真を追加する（'+st.files.length+'枚）':'📷 写真を選ぶ・撮る'}
 $('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.files.splice(+b.dataset.i,1);drawThumbs();upd()});
-function drawIns(){$('insRows').innerHTML=st.ins.map((r,i)=>'<div class="ins" data-i="'+i+'"><input type="text" data-k="c" placeholder="会社名" value="'+esc(r.c)+'"><input type="text" data-k="k" placeholder="種類（医療・がん など）" value="'+esc(r.k)+'"><input type="number" class="mon" inputmode="decimal" data-k="m" placeholder="月額 円" value="'+esc(r.m)+'"><button type="button" class="x" aria-label="この行を消す">×</button></div>').join('')}
+function drawIns(){$('insRows').innerHTML=st.ins.map((r,i)=>'<div class="ins" data-i="'+i+'"><input type="text" data-k="c" placeholder="会社名" value="'+esc(r.c)+'"><input type="text" data-k="k" placeholder="種類（がん等）" value="'+esc(r.k)+'"><input type="number" class="mon" inputmode="decimal" data-k="m" placeholder="毎月の金額（円）" value="'+esc(r.m)+'"><button type="button" class="x" aria-label="この行を消す">×</button></div>').join('')}
 $('insRows').addEventListener('input',e=>{const t=e.target,i=+t.closest('.ins').dataset.i;st.ins[i][t.dataset.k]=t.value;upd()});
 $('insRows').addEventListener('click',e=>{if(!e.target.classList.contains('x'))return;st.ins.splice(+e.target.closest('.ins').dataset.i,1);drawIns();upd()});
 $('addIns').onclick=()=>{st.ins.push({c:'',k:'',m:''});drawIns();$('insRows').lastChild.querySelector('input').focus()};
@@ -300,15 +300,15 @@ function upd(){
   const c=calc();
   // ① 差額
   if(c.incN&&c.outN){const d=c.incSum-c.outSum;$('bal').hidden=false;
-    $('bal').innerHTML='毎月<div class="big'+(d<0?' minus':'')+'">'+(d>=0?'＋'+man(d)+'円 のこる':man(-d)+'円 たりない')+'</div><div class="sub">入ってくる '+man(c.incSum)+'円 − 出ていく '+man(c.outSum)+'円'+(c.unk?'（「わからない」の所は0で計算）':'')+(d<0?'<br>ボーナスや貯金で調整している方も多いです。次回一緒に見ましょう。':'')+'</div>'}
+    $('bal').innerHTML='毎月<div class="big'+(d<0?' minus':'')+'">'+(d>=0?'＋'+man(d)+'円 のこる':'−'+man(-d)+'円')+'</div><div class="sub">入ってくる '+man(c.incSum)+'円 − 出ていく '+man(c.outSum)+'円'+(c.unk?'（「わからない」の所は0で計算）':'')+(d<0?'<br>ボーナスで補う方も多いです。<br>次回一緒に見ましょう。':'')+'</div>'}
   else $('bal').hidden=true;
   // ④ いまの生活費から初期値（住居費を除く）
   if(!st.rTouched){const base=['life','hoken','etc'].map(mval).filter(v=>typeof v==='number').reduce((a,b)=>a+b,0)+(typeof mval('rent')==='number'?Math.min(mval('rent'),3):0);
-    if(c.outN>=2){$('rMon').value=Math.round(base);$('rHint').textContent='いまの毎月の支出をもとに '+Math.round(base)+'万円 と入れました。変えてOKです'}}
+    if(c.outN>=2){$('rMon').value=Math.round(base);$('rHint').innerHTML='いまの毎月の支出をもとに、'+Math.round(base)+'万円と入れました。<br>変えてOKです。'}}
   document.querySelectorAll('#rChips button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===num($('rMon').value)));
   document.querySelectorAll('#rFrom button').forEach(b=>b.classList.toggle('sel',+b.dataset.y===st.rFrom));
   const rm=num($('rMon').value),yrs=90-st.rFrom;
-  if(rm!==null){$('rRes').hidden=false;$('rRes').innerHTML=rm+'万円 × 12か月 × '+yrs+'年 ＝<div class="big">およそ '+man(rm*12*yrs)+'円</div><div class="sub">これは老後に「かかるお金」の合計です。年金や退職金でまかなえる分は、次回のZoomで一緒に差し引きます。びっくりしなくて大丈夫です。</div>'}
+  if(rm!==null){$('rRes').hidden=false;$('rRes').innerHTML=rm+'万円 × 12か月 × '+yrs+'年 ＝<div class="big">およそ '+man(rm*12*yrs)+'円</div><div class="sub">これは老後に「かかるお金」の合計です。<br>年金や退職金でまかなえる分は、次回のZoomで一緒に差し引きます。<br>びっくりしなくて大丈夫です。</div>'}
   else $('rRes').hidden=true;
   // 進み具合
   const s=status();let n=0;
@@ -327,7 +327,7 @@ function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)
   document.querySelectorAll('.mrow').forEach(r=>{r.querySelector('input').value=(o.m||{})[r.dataset.m]||'';r.classList.toggle('unk',!!(o.unk||{})[r.dataset.m]);marks(r)});
   if(o.in2){mrow('in2').hidden=false;$('addIn2').hidden=true}
   Object.assign(st,{hk:o.hk||'',ins:o.ins||[],rFrom:o.rFrom||60,rTouched:!!o.rTouched});$('rMon').value=o.rMon||'';drawIns();showHk();
-  $('saved').textContent='前回の続きから表示しています（このスマホに残っていた分）。証券の写真は選び直してください。'}catch(e){}}
+  $('saved').innerHTML='前回の続きから表示しています。<br>証券の写真は、もう一度選んでください。'}catch(e){}}
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function ym(v){return v==='unk'?'わからない':typeof v==='number'?v+'万円':'—'}
@@ -352,7 +352,7 @@ $('send').onclick=async()=>{const p=payload();
   if(PREVIEW){finish(p,'（確認用のページなので、まだ送信はされていません）');return}
 };
 function finish(p,note){$('vConf').classList.remove('on');$('vDone').classList.add('on');scrollTo(0,0);
-  const L=[];if(p.hoken==='line')L.push('証券の写真は、いつものLINEのトークに送ってください。');if(p.hoken==='zoom')L.push('次回のZoomのとき、証券を手元に用意しておいてください。');if(note)L.push(note);
+  const L=[];if(p.hoken==='line')L.push('証券の写真は、LINEで送ってください。');if(p.hoken==='zoom')L.push('次回のZoomで、証券を見せてください。');if(note)L.push(note);
   if(L.length){$('doneLater').hidden=false;$('doneLater').innerHTML=L.map(esc).join('<br>')}
   try{localStorage.removeItem(KEY)}catch(e){}}
 
