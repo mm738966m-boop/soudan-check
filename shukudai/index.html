@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="次回のZoomまでの宿題｜fulfull">
 <meta property="og:description" content="4つの宿題を、ここで入れるだけで完了します。ぜんぶざっくりで大丈夫です。">
-<meta property="og:image" content="https://go.fulfull.jp/soudan-check/og.png">
+<meta property="og:image" content="https://go.fulfull.jp/soudan-check/shukudai/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -152,8 +152,12 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 .done img{width:110px;height:auto}
 .done h2{margin:4px 0;font-size:24px;color:var(--deep)}
 .ok{background:var(--goldbg);border:1.5px solid var(--goldfill);border-radius:12px;padding:12px 14px;font-size:16px;margin-top:10px;text-align:center}
+.ng{background:var(--card);border:1.5px solid var(--err);border-radius:12px;padding:14px;margin-top:10px;font-size:16px}
+.ng[hidden]{display:none}
+.ng>b{color:var(--err);font-size:18px}
+.ng p{margin:4px 0 10px}
+.ng textarea{margin-top:10px;font-size:14px;min-height:120px}
 .ok>b{font-size:18px;color:var(--deep)}
-.ok small{font-size:13.5px;color:var(--ink2)}
 @media (max-width:420px){.ins{grid-template-columns:1fr 1fr auto}.ins input.mon{grid-column:1/3}.sum .line{grid-template-columns:1fr;gap:0}}
 </style>
 </head>
@@ -241,7 +245,9 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 <h2 style="font-size:20px;color:var(--deep);margin:6px 2px 10px">この内容で送ります</h2>
 <div class="sum" id="sumBox"></div>
 <div class="row2"><button type="button" class="btn" id="back">戻る</button><button type="button" class="btn main" id="send">送る</button></div>
-<p class="hint" id="sendNote" style="text-align:center;margin-top:8px"></p>
+<p class="hint" id="sendNote" style="text-align:center;margin-top:8px">送信に10秒ほどかかります。</p>
+<div class="ng" id="ng" hidden><b>送信できませんでした</b><p>もう一度「送る」を押してください。<br>それでもだめなときは、<br>内容をコピーして、<br>LINEで送ってください。</p>
+<button type="button" class="btn" id="copy">内容をコピーする</button><textarea id="text" readonly aria-label="送る内容"></textarea></div>
 </div>
 
 <div class="view" id="vDone">
@@ -253,7 +259,7 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 <div class="dock" id="dock"><div class="in"><div class="st"><b id="nDone">0</b> / 4 できた</div><button type="button" class="btn main" id="toConf">送る（確認へ）</button></div></div>
 
 <script>
-const PREVIEW=true; // 確認用：送信はまだつないでいない
+const API='https://script.google.com/macros/s/AKfycbwtVloQBceYBH37aTFnfgXM7sqHPm7I09AE5IP3D9ZYgj__pyNIZ1L3owawgnezwJrAbg/exec'; // 受け口（GAS）form:'shukudai' → タブ「宿題」＋メール＋LINE
 const $=id=>document.getElementById(id), KEY='ff_shukudai_v2';
 const st={hk:'',rFrom:0,rTouched:false,ins:[],etc:[],etcNone:false,ast:[]};
 const num=v=>{v=String(v||'').replace(/[，,]/g,'').replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0));return v===''||isNaN(+v)?null:+v};
@@ -393,15 +399,20 @@ function lines(p){const L=[];const lat=()=>'（まだ）';
   L.push(['④ 老後',p.retire?p.retire.monthly+'万円×12か月×'+p.retire.years+'年＝約'+man(p.retire.total)+'円':lat(4)]);
   if(p.ask)L.push(['ひとこと',p.ask]);return L}
 $('toConf').onclick=()=>{if(stopIfMissing())return;
+  st.rid=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);$('ng').hidden=true;$('copy').textContent='内容をコピーする';
   $('sumBox').innerHTML=lines(payload()).map(l=>'<div class="line"><span>'+l[0]+'</span><b>'+esc(l[1])+'</b></div>').join('');
   $('vForm').classList.remove('on');$('vConf').classList.add('on');$('dock').hidden=true;scrollTo(0,0)};
 $('back').onclick=()=>{$('vConf').classList.remove('on');$('vForm').classList.add('on');$('dock').hidden=false};
-$('send').onclick=async()=>{if(Object.values(missing()).flat().length){$('back').onclick();stopIfMissing();return}const p=payload();
-  if(PREVIEW){finish(p,'（確認用：まだ送信はされていません）');return}
-};
-function finish(p,note){$('vConf').classList.remove('on');$('vDone').classList.add('on');scrollTo(0,0);
+$('send').onclick=async()=>{if(Object.values(missing()).flat().length){$('back').onclick();stopIfMissing();return}
+  const p=payload(),b=$('send');p.rid=st.rid;b.disabled=$('back').disabled=true;b.textContent='送信中…';$('ng').hidden=true;
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),60000);
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),signal:ac.signal}),j=await r.json();if(!j.ok)throw new Error(j.error||'error');finish(p)}
+  catch(e){$('text').value=['【次回のZoomまでの宿題】'].concat(lines(p).map(l=>l[0]+'：'+l[1])).join('\n');$('ng').hidden=false;$('ng').scrollIntoView({behavior:'smooth',block:'center'})}
+  clearTimeout(t);b.disabled=$('back').disabled=false;b.textContent='送る'};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('text').value)}catch(e){$('text').select();document.execCommand('copy')}$('copy').textContent='コピーしました'};
+function finish(p){$('vConf').classList.remove('on');$('vDone').classList.add('on');scrollTo(0,0);
   $('doneLater').hidden=false;
-  $('doneLater').innerHTML='<b>最後に、LINEで教えてください</b><br>宿題を送信したことを、<br>いつものLINEでお知らせください。'+(p.hoken==='line'?'<br>証券の写真も、一緒に送ってください。':'')+(note?'<br><small>'+esc(note)+'</small>':'');
+  $('doneLater').innerHTML='<b>最後に、LINEで教えてください</b><br>宿題を送信したことを、<br>いつものLINEでお知らせください。'+(p.hoken==='line'?'<br>証券の写真も、一緒に送ってください。':'');
   try{localStorage.removeItem(KEY)}catch(e){}}
 
 drawList('etc');drawList('ast');load();upd();
