@@ -157,36 +157,17 @@ a.lk{color:var(--teal);font-weight:700}
 <div class="sec agree"><h2>個人情報の取り扱い</h2>
 <ul>
 <li>ご家族のシミュレーションの作成・ご提案・ご連絡のためだけに使います。</li>
-<li>計算にはAIを使います（学習には使われない設定）。資料は担当者が確かめてからお渡しします。</li>
+<li>計算にはAIを使います。<br>学習には使われない設定です。</li>
 <li>同意なく、ほかの会社へ渡しません。</li>
 </ul>
 <button type="button" class="more" id="moreBtn" aria-expanded="false" aria-controls="detailBox">くわしい内容を見る<span>▼</span></button>
 <div class="detail" id="detailBox" hidden>
-<h4>運営しているのは</h4>
-<p>fulfull株式会社（保険代理店）<br>神奈川県横浜市青葉区大場町174-121　代表 森川 満章</p>
-<h4>お預かりした情報を使う目的</h4>
-<ul><li>ご家族のライフプランとお金のシミュレーションの作成</li><li>保険や資産づくりのご提案</li><li>上の2つのためのご連絡</li></ul>
-<p>お預かりしているあなたの保険証券の内容も、同じ目的で使います。</p>
-<h4>見るのは誰か</h4>
-<p>代表森川と、当社の保険スタッフ（募集人）だけです。</p>
-<h4>使っているAIについて（法律で決まっているお知らせ）</h4>
-<p>シミュレーションの計算と、保険証券の写真の読み取りには、アメリカの会社のAI「Claude」を使っています。<br>海外のサービスを使うときは、次のことをお知らせするよう法律（個人情報保護法第28条）で決まっています。</p>
-<ul>
-<li>会社：Anthropic, PBC</li>
-<li>国：アメリカ合衆国</li>
-<li>アメリカの個人情報のルール：国全体をまとめて定める個人情報保護の法律はなく、分野ごと・州ごとの法律で守られています。くわしくは個人情報保護委員会のページをご覧ください。<br><a href="https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/" target="_blank" rel="noopener">個人情報保護委員会「外国制度（アメリカ合衆国）」</a></li>
-<li>守るための設定：入力内容をAIの学習に使わない設定にしています。この設定では、やり取りの内容は原則30日で削除されます（安全上の確認が必要な場合を除く）。<br><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic社のプライバシーポリシー</a></li>
-</ul>
-<h4>保管のしかた</h4>
-<p>入力内容は、Googleのスプレッドシートなど、アクセスできる人を限ったクラウドに保管します。</p>
-<h4>ほかの会社への提供</h4>
-<p>法令にもとづく場合を除き、ご本人の同意なく第三者へ提供しません。保険のお申し込みの際は、保険会社へお伝えします（そのとき保険会社の書類で改めて確認します）。</p>
-<h4>健康状態のこと</h4>
-<p>このシートでは、持病や健康診断の結果はお聞きしません。必要なときは、ご相談の場で直接おうかがいします。</p>
-<h4>入力は任意です</h4>
-<p>入力するかどうかは自由です。ただ、項目が足りないとシミュレーションが作れない場合があります。</p>
-<h4>お問い合わせ・開示などのご希望</h4>
-<p>fulfull0605@gmail.com<br><a href="https://fulfull.jp/privacy-policy-hoken/" target="_blank" rel="noopener">プライバシーポリシー（全文）</a></p>
+<h4>運営</h4><p>fulfull株式会社<br><a href="https://fulfull.jp/privacy-policy-hoken/" target="_blank" rel="noopener">プライバシーポリシー</a></p>
+<h4>保険証券について</h4><p>お預かりしているあなたの保険証券の内容も、同じ目的で使います。</p>
+<h4>AIについて（法律上のお知らせ）</h4>
+<p>計算と証券の読み取りに、アメリカ合衆国のAnthropic社のAI「Claude」を使っています。<br>入力した内容は、AIの学習には使われない設定です。<br>やり取りの内容は、原則30日で削除されます（安全上の確認が必要な場合を除く）。<br><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic社のプライバシーポリシー</a></p>
+<p>アメリカには、国全体をまとめた個人情報保護の法律はなく、分野ごと・州ごとの法律があります。<br><a href="https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/" target="_blank" rel="noopener">アメリカの個人情報保護の制度</a></p>
+<h4>お問い合わせ</h4><p>fulfull0605@gmail.com</p>
 </div>
 <div class="f" data-need="agree" style="border:0;padding-top:4px"><label class="check"><input type="checkbox" id="agree">内容を確認し、同意します</label><div class="msg">同意のチェックをお願いします</div></div>
 </div>
@@ -214,7 +195,7 @@ a.lk{color:var(--teal);font-weight:700}
 <script>
 const $=id=>document.getElementById(id);
 const API='https://script.google.com/macros/s/AKfycbwtVloQBceYBH37aTFnfgXM7sqHPm7I09AE5IP3D9ZYgj__pyNIZ1L3owawgnezwJrAbg/exec';
-const VER='2026-11-08ご家族用';
+const VER='2026-12-26ご家族用';
 const sel={};
 const z2h=s=>s.replace(/[０-９＠．－]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
 (()=>{const y=new Date().getFullYear();let h='<option value="">年</option>';for(let i=y;i>=y-90;i--){const w=i>=2019?'令和'+(i-2018):i>=1989?'平成'+(i-1988):'昭和'+(i-1925);h+=`<option value="${i}">${i}（${w.replace(/(令和|平成)1$/,'$1元')}）</option>`}$('by').innerHTML=h;let m='<option value="">月</option>';for(let i=1;i<=12;i++)m+=`<option value="${i}">${i}月</option>`;$('bm').innerHTML=m;const fd=()=>{const yy=+$('by').value||2000,mm=+$('bm').value||1,cur=$('bd').value,n=new Date(yy,mm,0).getDate();let d='<option value="">日</option>';for(let i=1;i<=n;i++)d+=`<option value="${i}"${String(i)===cur?' selected':''}>${i}日</option>`;$('bd').innerHTML=d};fd();$('by').addEventListener('change',fd);$('bm').addEventListener('change',fd)})();

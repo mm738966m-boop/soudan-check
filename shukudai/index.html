@@ -133,6 +133,12 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 .detail h4:first-child{margin-top:0}
 .detail p,.detail ul{margin:0}
 .detail a{color:var(--teal);word-break:break-all}
+.agbox{margin-top:14px}
+.check{display:flex;gap:10px;align-items:center;padding:12px;border-radius:12px;background:var(--goldbg);border:1.5px solid var(--goldfill);cursor:pointer;font-weight:900}
+.check input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--teal)}
+.agbox.bad .check{border-color:var(--err)}
+.agbox .hint{margin:8px 2px 0}
+.aglink{font:inherit;font-weight:700;color:var(--teal);background:none;border:0;padding:6px 0;text-decoration:underline;cursor:pointer}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 .dock .in{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .dock .st{font-size:14.5px;font-weight:700;color:var(--ink2);line-height:1.4;flex:none}
@@ -244,6 +250,8 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 <div class="view" id="vConf">
 <h2 style="font-size:20px;color:var(--deep);margin:6px 2px 10px">この内容で送ります</h2>
 <div class="sum" id="sumBox"></div>
+<div class="agbox" id="agBox"><label class="check"><input type="checkbox" id="agree">内容を確認し、同意します</label><div class="msg">同意のチェックをお願いします</div>
+<p class="hint">ご相談のためだけに使います。<br>計算にはAIを使います。<br>学習には使われない設定です。<br><button type="button" class="aglink" id="agMore">くわしい内容を見る</button></p><div id="agDetail"></div></div>
 <div class="row2"><button type="button" class="btn" id="back">戻る</button><button type="button" class="btn main" id="send">送る</button></div>
 <p class="hint" id="sendNote" style="text-align:center;margin-top:8px">送信に10秒ほどかかります。</p>
 <div class="ng" id="ng" hidden><b>送信できませんでした</b><p>もう一度「送る」を押してください。<br>それでもだめなときは、<br>内容をコピーして、<br>LINEで送ってください。</p>
@@ -259,6 +267,7 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 <div class="dock" id="dock"><div class="in"><div class="st"><b id="nDone">0</b> / 4 できた</div><button type="button" class="btn main" id="toConf">送る（確認へ）</button></div></div>
 
 <script>
+const VER='2026-12-26宿題'; // 同意の版。文を変えたら日付も変える
 const API='https://script.google.com/macros/s/AKfycbwtVloQBceYBH37aTFnfgXM7sqHPm7I09AE5IP3D9ZYgj__pyNIZ1L3owawgnezwJrAbg/exec'; // 受け口（GAS）form:'shukudai' → タブ「宿題」＋メール＋LINE
 const $=id=>document.getElementById(id), KEY='ff_shukudai_v2';
 const st={hk:'',rFrom:0,rTouched:false,ins:[],etc:[],etcNone:false,ast:[]};
@@ -402,12 +411,15 @@ $('toConf').onclick=()=>{if(stopIfMissing())return;
   st.rid=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);$('ng').hidden=true;$('copy').textContent='内容をコピーする';
   $('sumBox').innerHTML=lines(payload()).map(l=>'<div class="line"><span>'+l[0]+'</span><b>'+esc(l[1])+'</b></div>').join('');
   $('vForm').classList.remove('on');$('vConf').classList.add('on');$('dock').hidden=true;scrollTo(0,0)};
+$('agree').onchange=()=>{if($('agree').checked)$('agBox').classList.remove('bad')};
+$('agMore').onclick=()=>{const d=$('agDetail'),o=!d.firstChild;d.innerHTML=o?'<div class="detail">'+$('detailBox').innerHTML+'</div>':'';$('agMore').textContent=o?'くわしい内容を閉じる':'くわしい内容を見る'};
 $('back').onclick=()=>{$('vConf').classList.remove('on');$('vForm').classList.add('on');$('dock').hidden=false};
 $('send').onclick=async()=>{if(Object.values(missing()).flat().length){$('back').onclick();stopIfMissing();return}
-  const p=payload(),b=$('send');p.rid=st.rid;b.disabled=$('back').disabled=true;b.textContent='送信中…';$('ng').hidden=true;
+  if(!$('agree').checked){$('agBox').classList.add('bad');$('agBox').scrollIntoView({behavior:'smooth',block:'center'});return}
+  const p=payload(),b=$('send');p.rid=st.rid;p.agree=true;p.ver=VER;p.agreedAt=new Date().toISOString();b.disabled=$('back').disabled=true;b.textContent='送信中…';$('ng').hidden=true;
   const ac=new AbortController(),t=setTimeout(()=>ac.abort(),60000);
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),signal:ac.signal}),j=await r.json();if(!j.ok)throw new Error(j.error||'error');finish(p)}
-  catch(e){$('text').value=['【次回のZoomまでの宿題】'].concat(lines(p).map(l=>l[0]+'：'+l[1])).join('\n');$('ng').hidden=false;$('ng').scrollIntoView({behavior:'smooth',block:'center'})}
+  catch(e){$('text').value=['【次回のZoomまでの宿題】'].concat(lines(p).map(l=>l[0]+'：'+l[1]),['同意：内容を確認し、同意します（'+VER+'）']).join('\n');$('ng').hidden=false;$('ng').scrollIntoView({behavior:'smooth',block:'center'})}
   clearTimeout(t);b.disabled=$('back').disabled=false;b.textContent='送る'};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('text').value)}catch(e){$('text').select();document.execCommand('copy')}$('copy').textContent='コピーしました'};
 function finish(p){$('vConf').classList.remove('on');$('vDone').classList.add('on');scrollTo(0,0);
